@@ -1529,30 +1529,157 @@ SLD_SPECIFICATION = {
                     "kw": "115.4 kW"
                 }
             }
+        },
+        "COMPRESSOR": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 834": {"meter_group": "EM - 834 - HP COMPRESSOR -1", "machine_id": "EM_834_HP_COMPRESSOR_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 843": {"meter_group": "EM - 843 - HP COMPRESSOR -2", "machine_id": "EM_843_HP_COMPRESSOR_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 831": {"meter_group": "EM - 831 - MP COMPRESSOR-1", "machine_id": "EM_831_MP_COMPRESSOR_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 832": {"meter_group": "EM - 832 - MP COMPRESSOR-2", "machine_id": "EM_832_MP_COMPRESSOR_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 844": {"meter_group": "EM - 844 - MP COMPRESSOR-3", "machine_id": "EM_844_MP_COMPRESSOR_3", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "CHILLER": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 847": {"meter_group": "EM - 847 - PROCESS TRANE CHILLER", "machine_id": "EM_847_PROCESS_TRANE_CHILLER", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 827": {"meter_group": "EM - 827 - AHU TRANE CHILLER -01", "machine_id": "EM_827_AHU_TRANE_CHILLER_01", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 828": {"meter_group": "EM - 828 - AHU TRANE CHILLER -02", "machine_id": "EM_828_AHU_TRANE_CHILLER_02", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "CHILLER PUMP": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 826": {"meter_group": "EM - 826 - PROCESS CHILD WATER SUPPLY PUMP-1", "machine_id": "EM_826_PROCESS_CHILLED_WATER_SUPPLY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 845": {"meter_group": "EM - 845 - PROCESS CHILD WATER SUPPLY PUMP-2", "machine_id": "EM_845_PROCESS_CHILLED_WATER_SUPPLY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 830": {"meter_group": "EM - 830 - AHU CHILD WATER SUPPLY PUMP- 1", "machine_id": "EM_830_AHU_CHILLED_WATER_SUPPLY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 833": {"meter_group": "EM - 833 - AHU CHILD WATER SUPPLY PUMP- 2", "machine_id": "EM_833_AHU_CHILLED_WATER_SUPPLY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 842": {"meter_group": "EM - 842 - AHU CHILD WATER SUPPLY PUMP- 3", "machine_id": "EM_842_AHU_CHILLED_WATER_SUPPLY_PUMP_3", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "PROCESS AND COOLING WATER": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 803": {"meter_group": "EM - 803 - HVAC COOLING WATER SUPPLY PUMP -1", "machine_id": "EM_803_HVAC_COOLING_WATER_SUPPLY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 806": {"meter_group": "EM - 806 - HVAC COOLING WATER SUPPLY PUMP -2", "machine_id": "EM_806_HVAC_COOLING_WATER_SUPPLY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 815": {"meter_group": "EM - 815 - HVAC COOLING WATER SUPPLY PUMP -3", "machine_id": "EM_815_HVAC_COOLING_WATER_SUPPLY_PUMP_3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 801": {"meter_group": "EM - 801 - POWER PACK WATER SUPPLY PUMP - 1", "machine_id": "EM_801_POWER_PACK_WATER_SUPPLY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 818": {"meter_group": "EM - 818 - POWER PACK WATER SUPPLY PUMP - 2", "machine_id": "EM_818_POWER_PACK_WATER_SUPPLY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 804": {"meter_group": "EM - 804 - HVAC COOLING TOWER FAN MOTOR-1", "machine_id": "EM_804_HVAC_COOLING_TOWER_FAN_MOTOR_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 805": {"meter_group": "EM - 805 - HVAC COOLING TOWER FAN MOTOR-2", "machine_id": "EM_805_HVAC_COOLING_TOWER_FAN_MOTOR_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 813": {"meter_group": "EM - 813 - HVAC COOLING TOWER FAN MOTOR-3", "machine_id": "EM_813_HVAC_COOLING_TOWER_FAN_MOTOR_3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 824": {"meter_group": "EM - 824 - HVAC CT SIDE STREAM FILTER SUPPLY PUMP-1", "machine_id": "EM_824_HVAC_CT_SIDE_STREAM_FILTER_SUPPLY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 825": {"meter_group": "EM - 825 - HVAC CT SIDE STREAM FILTER SUPPLY PUMP-2", "machine_id": "EM_825_HVAC_CT_SIDE_STREAM_FILTER_SUPPLY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "HYDRAULIC PUMP": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 880": {"meter_group": "EM - 880 - EJECTOR CT SIDE STREAM FILTER SUPPLY PUMP-1", "machine_id": "EM_880_EJTR_CT_PMP1_VFD_FDR_3F5", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 881": {"meter_group": "EM - 881 - EJECTOR CT SIDE STREAM FILTER SUPPLY PUMP-2", "machine_id": "EM_881_EJTR_CT_PMP2_VFD_FDR_9F5", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 856": {"meter_group": "EM - 856 - EJECTOR WATER SUPPLY PUMP-1", "machine_id": "EM_856_EJTR_PMP1_FDR_1F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 869": {"meter_group": "EM - 869 - EJECTOR WATER SUPPLY PUMP-2", "machine_id": "EM_869_EJTR_DRN_PMP2_FDR_8F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 871": {"meter_group": "EM - 871 - EJECTOR WATER SUPPLY PUMP-3", "machine_id": "EM_871_EJTR_DRN_PMP3_FDR_9F2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 857": {"meter_group": "EM - 857 - EJECTOR FANLESS CT TRANSFER PUMP-1", "machine_id": "EM_857_EJTR_CT_PMP1_FDR_2F1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 873": {"meter_group": "EM - 873 - EJECTOR FANLESS CT TRANSFER PUMP-2", "machine_id": "EM_873_EJTR_CT_PMP2_FDR_10F1", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "CBD/HBD": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 876": {"meter_group": "EM - 876 - MAIN DRAIN WATER TRANSFER PUMP-1", "machine_id": "EM_876_MN_WATER_PMP1_FDR_4F3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 877": {"meter_group": "EM - 877 - MAIN DRAIN WATER TRANSFER PUMP-2", "machine_id": "EM_877_MN_WATER_PMP2_FDR_8F5", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 878": {"meter_group": "EM - 878 - CIIRCULATION DRAIN CONDENSATE WATER PUMP-1", "machine_id": "EM_878_CIRCL_DRN_COND_PMP1_FDR_4F2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 879": {"meter_group": "EM - 879 - CIIRCULATION DRAIN CONDENSATE WATER PUMP-2", "machine_id": "EM_879_CIRCL_DRN_COND_PMP2_FDR_9F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 854": {"meter_group": "EM - 854 - EJECTOR DRAIN WATER TRANSFER PUMP-1", "machine_id": "EM_854_EJTR_DRN_PMP1_FDR_1F1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 870": {"meter_group": "EM - 870 - EJECTOR DRAIN WATER TRANSFER PUMP-2", "machine_id": "EM_870_EJTR_DRAIN_PUMP2_FDR_9F1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 867": {"meter_group": "EM - 867 - EJECTOR COOLING TOWER FAN", "machine_id": "EM_867_EJTR_CLNG_FAN_FDR_8F2", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "DM PLANT": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 822": {"meter_group": "EM - 822 - SERVICE WATER PUMP - 1", "machine_id": "EM_822_SERVICE_WATER_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 823": {"meter_group": "EM - 823 - SERVICE WATER PUMP - 2", "machine_id": "EM_823_SERVICE_WATER_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 807": {"meter_group": "EM - 807 - SOFT WATER PUMP - 1", "machine_id": "EM_807_SOFT_WATER_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 814": {"meter_group": "EM - 814 - SOFT WATER PUMP - 2", "machine_id": "EM_814_SOFT_WATER_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 820": {"meter_group": "EM - 820 - DM WATER PUMP - 1", "machine_id": "EM_820_DM_WATER_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 821": {"meter_group": "EM - 821 - DM WATER PUMP - 2", "machine_id": "EM_821_DM_WATER_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "FIRE FIGHTING": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 796": {"meter_group": "EM - 796 - FIRE PUMP MOTOR -1", "machine_id": "EM_796_FIRE_PUMP_MOTOR_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 797": {"meter_group": "EM - 797 - FIRE PUMP MOTOR -2", "machine_id": "EM_797_FIRE_PUMP_MOTOR_2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 799": {"meter_group": "EM - 799 - JOCKEY PUMP -1", "machine_id": "EM_799_JOCKEY_PUMP_1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 800": {"meter_group": "EM - 800 - JOCKEY PUMP -2", "machine_id": "EM_800_JOCKEY_PUMP_2", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "AHU": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 438": {"meter_group": "EM - 438 - AIR WASHER SYSTEM 1ST FLOOR BB5", "machine_id": "EM_438_AIR_WASH_SYST_FDR_2A", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 439": {"meter_group": "EM - 439 - AIR WASHER SYSTEM 1ST FLOOR BB5", "machine_id": "EM_439_AIR_WASH_SYST_FDR_2B", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 448": {"meter_group": "EM - 448 - AIR WASHER SYSTEM 2ND FLOOR BB5", "machine_id": "EM_448_AIR_WASH_SYST_FDR_4A", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 479": {"meter_group": "EM - 479 - AIR WASHER SYSTEM QUINTOPLEX AHU", "machine_id": "EM_479_AIR_WASH_SYST_AHU_FDR_2A", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 969": {"meter_group": "EM - 969 - AIR WASHER SYSTEM BB7", "machine_id": "EM_969_AIR_WASHER_SYSTEM_BB7", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 1015": {"meter_group": "EM - 1015 - AIR WASHER SYSTEM BB7", "machine_id": "EM_1015_AIR_WASHER_SYSTEM_BB7", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 579": {"meter_group": "EM - 579 - AIR WASHER SYSTEM BEAD FOR APEX AREA", "machine_id": "EM_579_AIR_WASHER_SYSTEM_BEAD_APEX", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 582": {"meter_group": "EM - 582 - AIR WASHER SYSTEM BEAD FOR EXTRUDER AREA", "machine_id": "EM_582_AIR_WASHER_SYSTEM_BEAD_EXTRUDER", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 725": {"meter_group": "EM - 725 - LUWA AHU-1 VMI-1&2", "machine_id": "EM_725_LUWA_AHU1_VM1_VM2_FDR_5F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 730": {"meter_group": "EM - 730 - LUWA AHU-2 VMI-3&4", "machine_id": "EM_730_LUWA_AHU2_VM3_VM4_FDR_6F5", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 717": {"meter_group": "EM - 717 - LUWA AHU-3 MESNAC-1&2", "machine_id": "EM_717_LUWA_AHU3_MESNAC_1_2_FDR_2F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 720": {"meter_group": "EM - 720 - LUWA AHU-4 MESNAC-3&4", "machine_id": "EM_720_LUWA_AHU4_MESNAC_3_4_FDR_3F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 734": {"meter_group": "EM - 734 - AHU -1 TRUNCH-7", "machine_id": "EM_734_AIR_WASH_SYSTM1_FDR_2F4", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 752": {"meter_group": "EM - 752 - AHU -2 TRUNCH-7", "machine_id": "EM_752_AIR_WASH_SYSTM_2_FDR_6F3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 746": {"meter_group": "EM - 746 - AHU -1 TRUNCH-8", "machine_id": "EM_746_AHU1_TRUNCH_8_FDR_5F2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 747": {"meter_group": "EM - 747 - AHU -2 TRUNCH-8", "machine_id": "EM_747_AHU2_TRUNCH_8_FDR_5F3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 732": {"meter_group": "EM - 732 - ZF AHU", "machine_id": "EM_732_SPARE_FDR_2F1", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "FUME": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 736": {"meter_group": "EM - 736 - FUME EXTRACTION SYSTEM-1 TRUNCH - 7", "machine_id": "EM_736_FUME_EXTRAT_SYS1_FDR_3F2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 737": {"meter_group": "EM - 737 - FUME EXTRAXTION SYSTEM-2 TRUNCH - 7", "machine_id": "EM_737_FUME_EXTRAT_SYS2_FDR_3F3", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 751": {"meter_group": "EM - 751 - FUME EXTRACTION SYSTEM-1 TRUNCH - 8", "machine_id": "EM_751_FUME_EXTRAC_SYS1_TR8_FDR_6F2", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 741": {"meter_group": "EM - 741 - FUME EXTRAXTION SYSTEM-2 TRUNCH - 8", "machine_id": "EM_741_SPARE_FDR_4F2", "cal": "PLUS", "kw": "0.0 kW"}
+            }
+        },
+        "EXHAUST FAN": {
+            "cal": "PLUS",
+            "kw": "0.0 kW",
+            "meters": {
+                "EM - 469": {"meter_group": "EM - 469 - EXTHUST FAN PANEL BB5", "machine_id": "EM_469_EXHAUST_FAN_PNL_FDR_7F", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 499": {"meter_group": "EM - 499 - QUINTOPLEX EXHUST FAN PANEL", "machine_id": "EM_499_EXHUST_FAN_PANEL_FDR_5E", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 973": {"meter_group": "EM - 973 - EXHUAST FAN BB7", "machine_id": "EM_973_EXHAUST_FAN_BB7", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 1026": {"meter_group": "EM - 1026 - EXHUST FAN BB7", "machine_id": "EM_1026_EXHAUST_FAN_BB7", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 944": {"meter_group": "EM - 944 - EXHUAST FAN BB6", "machine_id": "EM_944_EXHAUST_FAN_BB6", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 600": {"meter_group": "EM - 600 - EXHUST FAN PANEL QUADRUPLEX", "machine_id": "EM_600_EXHAUST_FAN_PANEL_QUADRUPLEX", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 735": {"meter_group": "EM - 735 - EXHUST FAN TRENCH -7", "machine_id": "EM_735_EXHUST_FAN_TRENCH7_FDR_3F1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 740": {"meter_group": "EM - 740 - EXHUST FAN TRENCH -8", "machine_id": "EM_740_EXHUST_FAN_TRNCH8_FDR_4F1", "cal": "PLUS", "kw": "0.0 kW"},
+                "EM - 750": {"meter_group": "EM - 750 - EXHUST FAN FF AREA", "machine_id": "EM_750_EXHST_FAN_FF_AREA_FDR_6F1", "cal": "PLUS", "kw": "0.0 kW"}
+            }
         }
     }
 }
 
-# Machine equipment specification and meters mapping
+# Machine equipment specification and meters mapping (derived directly from SLD_SPECIFICATION)
 EQUIPMENT_SPEC = {
-    "BANBURY - 05": {
-        "EM - 351": "EM_351_MIXER_5_FOLLOWER_TR18_FDR_1",
-        "EM - 352": "EM_352_MIXER_5_MASTER_TR17_FDR_3",
-        "EM - 353": "EM_353_MIXER_5_AUX_TR20_FDR_4"
-    },
-    "BANBURY - 06": {
-        "EM - 361": "EM_361_MIXER_6_MASTER_TR22_FDR_13",
-        "EM - 362": "EM_362_MIXER_6_FOLLOWER_TR21_FDR_14",
-        "EM - 363": "EM_350_MIXER_6_AUX_TR25_FDR_01A"
-    },
-    "BANBURY - 07": {
-        "EM - 348": "EM_348_MIXER_7_TANDEM_1_TR23_FDR_04A",
-        "EM - 349": "EM_349_MIXER_7_TANDEM_2_TR24_FDR_03A",
-        "EM - 359": "EM_359_MIXER_7_AUX_TR26_FDR_11"
-    },
-    "QUINTOPLEX EXTRUDER": {
-        "EM - 357": "EM_357_PCR_EXTRUDER_TR19_FDR_9"
-    }
+    eq_name: {m_id: m_data["machine_id"] for m_id, m_data in eq_data["meters"].items()}
+    for eq_name, eq_data in SLD_SPECIFICATION["equipment"].items()
 }
 
 DEFAULT_GROUP_TARGETS = {
@@ -2023,31 +2150,28 @@ def fetch_curing_tyre_count(start_dt_str: str, stop_dt_str: str):
 # --- 4. Integrated SLD Tree Renderer & Live Point Query (Wh_Received) ---
 # ==============================================================================
 @st.cache_data(ttl=3600)
-def fetch_wh_day_baseline(day_date: date):
+def _fetch_wh_day_baseline_cached(day_date: date):
     """
     Fetches the 07:00 AM IST baseline reading for Wh_Received for all meters on `day_date`.
-    Cached for 1 hour to prevent redundant InfluxDB lookups.
+    Cached for 1 hour only when non-empty so transient timeouts are never cached.
     """
-    # Baseline = meter reading AT 07:00 = last reading at or before 07:00 (same rule as the
-    # Consumption page and the report). Fallback: first reading after 07:00, only for a meter that
-    # sent nothing in the hour before 07:00.
     client = get_influx_client()
     query_api = client.query_api()
     day_start = datetime.combine(day_date, time(7, 0), tzinfo=IST)
     fmt = lambda x: x.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    all_machines = []
-    for eq in SLD_SPECIFICATION["equipment"].values():
-        for m in eq["meters"].values():
-            all_machines.append(m["machine_id"])
-    mach_filter = " or ".join([f'r.machine == "{m}"' for m in _expand_machine_ids(all_machines)])
+    allowed_machines = {
+        m["machine_id"]
+        for eq in SLD_SPECIFICATION["equipment"].values()
+        for m in eq["meters"].values()
+    }
 
-    def _q(start, stop, pick):
+    def _q(start, stop, op):
         query = f'''
         from(bucket: "{BUCKET}")
           |> range(start: {fmt(start)}, stop: {fmt(stop)})
-          |> filter(fn: (r) => r._measurement == "machine_metrics" and r._field == "value" and ({mach_filter}) and r.tag_name == "Wh_Received")
-          |> {pick}()
+          |> filter(fn: (r) => r._measurement == "machine_metrics" and r._field == "value" and r.tag_name == "Wh_Received")
+          |> {op}
           |> keep(columns: ["machine", "_value"])
         '''
         df = query_api.query_data_frame(query=query, org=INFLUX_ORG)
@@ -2056,13 +2180,37 @@ def fetch_wh_day_baseline(day_date: date):
             df = pd.concat(valid, ignore_index=True) if valid else pd.DataFrame()
         if df.empty:
             return {}
-        return {_normalize_machine_id(m): float(v) for m, v in zip(df["machine"], df["_value"])}
+        out = {}
+        for m, v in zip(df["machine"], df["_value"]):
+            norm = _normalize_machine_id(m)
+            if norm in allowed_machines:
+                out[norm] = float(v)
+        return out
 
+    baseline = {}
     try:
-        after = _q(day_start, day_start + timedelta(minutes=30), "first")
-        before = _q(day_start - timedelta(hours=1), day_start + timedelta(seconds=1), "last")
-        after.update(before)   # prefer the reading at/before 07:00
-        return after
+        # Prefer the reading at/before 07:00 (last() is fast ~0.7s)
+        baseline = _q(day_start - timedelta(hours=1), day_start + timedelta(seconds=1), "last()")
+    except Exception:
+        baseline = {}
+
+    if len(baseline) < len(allowed_machines):
+        try:
+            # Fallback only for meters missing before 07:00; limit(n: 1) avoids slow first() scans
+            after = _q(day_start, day_start + timedelta(minutes=30), "limit(n: 1)")
+            for k, v in after.items():
+                baseline.setdefault(k, v)
+        except Exception:
+            pass
+
+    if not baseline:
+        raise RuntimeError("Empty baseline from InfluxDB")
+    return baseline
+
+
+def fetch_wh_day_baseline(day_date: date):
+    try:
+        return _fetch_wh_day_baseline_cached(day_date)
     except Exception:
         return {}
 
@@ -2090,7 +2238,6 @@ def fetch_live_meter_telemetry():
         for m in eq["meters"].values():
             all_machines.append(m["machine_id"])
             
-    mach_filter = " or ".join([f'r.machine == "{m}"' for m in _expand_machine_ids(all_machines)])
     now_ist = datetime.now(IST)
     current_p_date = (now_ist - timedelta(days=1)).date() if now_ist.hour < 7 else now_ist.date()
     baseline_map = fetch_wh_day_baseline(current_p_date)
@@ -2101,7 +2248,7 @@ def fetch_live_meter_telemetry():
     query = f'''
     from(bucket: "{BUCKET}")
       |> range(start: {p_day_start_utc})
-      |> filter(fn: (r) => r._measurement == "machine_metrics" and r._field == "value" and ({mach_filter}) and r.tag_name == "Wh_Received")
+      |> filter(fn: (r) => r._measurement == "machine_metrics" and r._field == "value" and r.tag_name == "Wh_Received")
       |> last()
       |> keep(columns: ["_time", "machine", "_value"])
     '''
@@ -2154,9 +2301,17 @@ def render_integrated_sld():
     st.title("SLD")
     
     live_data = fetch_live_meter_telemetry()
-    plant_kwh = f"{live_data['total_plant_kwh']:,.1f} kWh"
-    stock_eq_kwh = live_data['equipment_kwh'].get('QUINTOPLEX EXTRUDER', 0.0)
+    mixing_eqs = {"BANBURY - 05", "BANBURY - 06", "BANBURY - 07"}
+    stock_eqs = {"QUINTOPLEX EXTRUDER"}
+    mixing_kwh_val = sum(live_data['equipment_kwh'].get(eq, 0.0) for eq in mixing_eqs)
+    stock_eq_kwh = sum(live_data['equipment_kwh'].get(eq, 0.0) for eq in stock_eqs)
+    utilities_kwh_val = sum(
+        val for eq, val in live_data['equipment_kwh'].items()
+        if eq not in mixing_eqs and eq not in stock_eqs
+    )
+    plant_kwh = f"{mixing_kwh_val:,.1f} kWh"
     stock_kwh = f"{stock_eq_kwh:,.1f} kWh"
+    utilities_kwh = f"{utilities_kwh_val:,.1f} kWh"
     last_updated_str = live_data['last_updated'].strftime('%H:%M:%S IST')
     
     total_meters = sum(len(eq["meters"]) for eq in SLD_SPECIFICATION["equipment"].values())
@@ -2173,7 +2328,8 @@ def render_integrated_sld():
     eq_cards_js = []
 
     for eq_name, eq_data in SLD_SPECIFICATION["equipment"].items():
-        eq_key = eq_keys_map.get(eq_name, eq_name.lower().replace(" ", "").replace("-", ""))
+        eq_key = eq_keys_map.get(eq_name, re.sub(r"[^a-z0-9]", "", eq_name.lower()))
+        root_section = "mixing" if eq_name in mixing_eqs else ("stock" if eq_name in stock_eqs else "utilities")
         real_eq_kwh = live_data["equipment_kwh"].get(eq_name, 0.0)
         eq_kwh = f"{real_eq_kwh:,.1f} kWh"
         branch_states_js.append(f"{eq_key}: true")
@@ -2208,7 +2364,7 @@ def render_integrated_sld():
                     </div>''')
 
             fanout_cards.append(f'''
-                <div id="fan-{short_id}" class="sld-node-card fanout-meter-card" data-meter="{m_id}" data-group="{group_desc}" data-eq="{eq_name}" data-tag="{m_data['machine_id']}" data-cal="{m_data['cal']}" data-kw="{m_kwh}">
+                <div id="fan-{short_id}" class="sld-node-card fanout-meter-card" data-root="{root_section}" data-meter="{m_id}" data-group="{group_desc}" data-eq="{eq_name}" data-tag="{m_data['machine_id']}" data-cal="{m_data['cal']}" data-kw="{m_kwh}">
                   <div class="node-header">
                     <svg class="gauge-icon"><use href="#icon-gauge"/></svg>
                     <div class="node-title">{fanout_title}</div>
@@ -2222,11 +2378,11 @@ def render_integrated_sld():
                 </div>''')
 
         meters_joined = "\n".join(meter_cards_html)
-        eq_parent_root = "root-stock" if eq_name == "QUINTOPLEX EXTRUDER" else "card-root"
+        eq_parent_root = {"mixing": "card-root", "stock": "root-stock", "utilities": "root-utilities"}[root_section]
         eq_cards_js.append(f"{{ id: 'card-{eq_key}', key: '{eq_key}', parentRoot: '{eq_parent_root}', meters: [{', '.join(meter_ids_for_js)}] }}")
 
         tree_branches.append(f'''
-                <div class="eq-branch-col" id="branch-{eq_key}">
+                <div class="eq-branch-col" id="branch-{eq_key}" data-root="{root_section}">
                   <div id="card-{eq_key}" class="sld-node-card eq-card" data-id="{eq_key}" data-name="{eq_name}">
                     <div class="node-header">
                       <svg class="gauge-icon"><use href="#icon-gauge"/></svg>
@@ -2786,10 +2942,10 @@ def render_integrated_sld():
               </defs>
             </svg>
 
-            <!-- ROOTS ROW: MIXING PLANT & STOCK (LEVEL 1) -->
+            <!-- ROOTS ROW: MIXING PLANT, STOCK & UTILITIES (LEVEL 1) -->
             <div style="display: flex; justify-content: center; gap: 40px; width: 100%; margin-bottom: 10px;">
               <!-- ROOT 1: MIXING PLANT -->
-              <div id="card-root" class="sld-node-card root-card" data-id="root" data-name="Mixing Plant">
+              <div id="card-root" class="sld-node-card root-card" data-id="root" data-root="mixing" data-name="Mixing Plant" style="cursor: pointer;">
                 <div class="node-header">
                   <svg class="gauge-icon"><use href="#icon-gauge"/></svg>
                   <div class="node-title">Mixing Plant</div>
@@ -2799,12 +2955,12 @@ def render_integrated_sld():
                     <svg class="lightning-icon"><use href="#icon-lightning"/></svg>
                     <span>{plant_kwh}</span>
                   </div>
-                  <div class="expand-circle" id="root-toggle-btn" title="Toggle branch visibility">⌄</div>
+                  <div class="expand-circle" id="root-toggle-btn" title="Toggle Mixing Plant">⌄</div>
                 </div>
               </div>
 
               <!-- ROOT 2: STOCK -->
-              <div id="root-stock" class="sld-node-card root-card" data-id="root-stock" data-name="Stock" style="border-color: #38bdf8;">
+              <div id="root-stock" class="sld-node-card root-card" data-id="root-stock" data-root="stock" data-name="Stock" style="border-color: #38bdf8; cursor: pointer;">
                 <div class="node-header">
                   <svg class="gauge-icon" style="color: #38bdf8;"><use href="#icon-gauge"/></svg>
                   <div class="node-title">Stock</div>
@@ -2814,7 +2970,22 @@ def render_integrated_sld():
                     <svg class="lightning-icon"><use href="#icon-lightning"/></svg>
                     <span>{stock_kwh}</span>
                   </div>
-                  <div class="expand-circle" id="root-stock-toggle-btn" title="Toggle branch visibility">⌄</div>
+                  <div class="expand-circle" id="root-stock-toggle-btn" title="Toggle Stock">›</div>
+                </div>
+              </div>
+
+              <!-- ROOT 3: UTILITIES -->
+              <div id="root-utilities" class="sld-node-card root-card" data-id="root-utilities" data-root="utilities" data-name="Utilities" style="border-color: #f59e0b; cursor: pointer;">
+                <div class="node-header">
+                  <svg class="gauge-icon" style="color: #f59e0b;"><use href="#icon-gauge"/></svg>
+                  <div class="node-title">Utilities</div>
+                </div>
+                <div class="node-metric-row">
+                  <div class="power-pill">
+                    <svg class="lightning-icon"><use href="#icon-lightning"/></svg>
+                    <span>{utilities_kwh}</span>
+                  </div>
+                  <div class="expand-circle" id="root-utilities-toggle-btn" title="Toggle Utilities">›</div>
                 </div>
               </div>
             </div>
@@ -2896,7 +3067,7 @@ def render_integrated_sld():
         // --- STATE MANAGEMENT ---
         let currentViewMode = 'tree'; // 'tree' or 'fanout'
         let isToolsHidden = false;
-        let rootExpanded = true;
+        let activeRoot = 'mixing'; // 'mixing' | 'stock' | 'utilities' | null (only one open at a time)
         const branchStates = {{ {branch_states_rendered} }};
 
         const container = document.getElementById('canvas-container');
@@ -2908,7 +3079,11 @@ def render_integrated_sld():
         const searchInput = document.getElementById('sldSearch');
         const legendBtn = document.getElementById('legendToggleBtn');
         const legendBox = document.getElementById('legendBox');
-        const rootToggleBtn = document.getElementById('root-toggle-btn');
+        const rootMap = {{
+          mixing: {{ card: document.getElementById('card-root'), btn: document.getElementById('root-toggle-btn') }},
+          stock: {{ card: document.getElementById('root-stock'), btn: document.getElementById('root-stock-toggle-btn') }},
+          utilities: {{ card: document.getElementById('root-utilities'), btn: document.getElementById('root-utilities-toggle-btn') }}
+        }};
 
         // --- CURVE DRAWING ENGINE ---
         function createCurvedBranch(x1, y1, x2, y2) {{
@@ -2951,13 +3126,13 @@ def render_integrated_sld():
           const ry = rRect.bottom - cRect.top;
 
           if (currentViewMode === 'fanout') {{
-            // Direct fan-out: Connect Stock -> QUINTOPLEX EXTRUDER, Mixing Plant -> Banbury meters
-            const rootStock = document.getElementById('root-stock');
+            // Direct fan-out: Connect active Root -> its visible meter cards
+            if (!activeRoot) return;
             const fanCards = document.querySelectorAll('.fanout-meter-card');
             fanCards.forEach(card => {{
               if (card.offsetParent === null) return;
-              const isStock = card.dataset.eq === 'QUINTOPLEX EXTRUDER' && rootStock;
-              const pRect = (isStock ? rootStock : rootCard).getBoundingClientRect();
+              const parentEl = (rootMap[card.dataset.root] && rootMap[card.dataset.root].card) || rootCard;
+              const pRect = parentEl.getBoundingClientRect();
               const px = pRect.left + pRect.width / 2 - cRect.left;
               const py = pRect.bottom - cRect.top;
               const cardRect = card.getBoundingClientRect();
@@ -2976,7 +3151,7 @@ def render_integrated_sld():
             }});
           }} else {{
             // 3-Level Hierarchy View
-            if (!rootExpanded) return;
+            if (!activeRoot) return;
 
             const eqCards = [
               {eq_cards_rendered}
@@ -3037,16 +3212,12 @@ def render_integrated_sld():
         toggleViewBtn.addEventListener('click', () => {{
           if (currentViewMode === 'tree') {{
             currentViewMode = 'fanout';
-            treeViewContainer.style.display = 'none';
-            fanoutViewContainer.style.display = 'block';
             toggleViewBtn.textContent = '🌳 Switch to 3-Level Hierarchy';
           }} else {{
             currentViewMode = 'tree';
-            fanoutViewContainer.style.display = 'none';
-            treeViewContainer.style.display = 'block';
             toggleViewBtn.textContent = '📐 Switch to SCADA Fan-Out';
           }}
-          setTimeout(drawCurves, 40);
+          applyRootFilter();
         }});
 
         // --- HIDE TOOLS TOGGLE ---
@@ -3081,14 +3252,48 @@ def render_integrated_sld():
           drawCurves();
         }});
 
-        // --- EXPAND / COLLAPSE BRANCHES ---
-        rootToggleBtn.addEventListener('click', (e) => {{
-          e.stopPropagation();
-          rootExpanded = !rootExpanded;
-          treeViewContainer.style.display = rootExpanded ? 'block' : 'none';
-          rootToggleBtn.textContent = rootExpanded ? '⌄' : '›';
+        // --- EXPAND / COLLAPSE ROOT SECTIONS (ACCORDION: ONLY ONE OPEN AT A TIME) ---
+        function applyRootFilter() {{
+          Object.entries(rootMap).forEach(([section, refs]) => {{
+            const isOpen = (activeRoot === section);
+            if (refs.btn) refs.btn.textContent = isOpen ? '⌄' : '›';
+            if (refs.card) {{
+              refs.card.style.opacity = (!activeRoot || isOpen) ? '1' : '0.68';
+              refs.card.style.boxShadow = isOpen ? '0 0 0 1px rgba(16, 185, 129, 0.45), 0 8px 24px rgba(0,0,0,0.45)' : '';
+            }}
+          }});
+
+          treeViewContainer.style.display = (currentViewMode === 'tree' && activeRoot) ? 'block' : 'none';
+          fanoutViewContainer.style.display = (currentViewMode === 'fanout' && activeRoot) ? 'block' : 'none';
+
+          document.querySelectorAll('.eq-branch-col').forEach(col => {{
+            col.style.display = (activeRoot && col.dataset.root === activeRoot) ? 'flex' : 'none';
+          }});
+          document.querySelectorAll('.fanout-meter-card').forEach(card => {{
+            card.style.display = (activeRoot && card.dataset.root === activeRoot) ? 'flex' : 'none';
+          }});
+
           setTimeout(drawCurves, 40);
+        }}
+
+        function toggleRootSection(section) {{
+          activeRoot = (activeRoot === section) ? null : section;
+          applyRootFilter();
+        }}
+
+        Object.entries(rootMap).forEach(([section, refs]) => {{
+          if (refs.btn) {{
+            refs.btn.addEventListener('click', (e) => {{
+              e.stopPropagation();
+              toggleRootSection(section);
+            }});
+          }}
+          if (refs.card) {{
+            refs.card.addEventListener('click', () => toggleRootSection(section));
+          }}
         }});
+
+        applyRootFilter();
 
         window.toggleSubBranch = function(branchKey, event) {{
           if (event) event.stopPropagation();
