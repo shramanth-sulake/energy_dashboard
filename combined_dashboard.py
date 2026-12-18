@@ -3431,12 +3431,11 @@ def fetch_monthly_wh_data(month_start_utc: str, month_end_utc: str, machines=Non
     """Fetches hourly Wh_Received (plus each machine's first raw reading) for a full month."""
     client = get_influx_client()
     query_api = client.query_api()
-    machine_filters = " or ".join([f'r.machine == "{m}"' for m in _expand_machine_ids(machines or ALL_ENERGY_METERS)])
+    allowed_machines = set(machines or ALL_ENERGY_METERS)
     base = f'''
     from(bucket: "{BUCKET}")
       |> range(start: {month_start_utc}, stop: {month_end_utc})
       |> filter(fn: (r) => r._measurement == "machine_metrics" and r._field == "value" and r.tag_name == "Wh_Received")
-      |> filter(fn: (r) => {machine_filters})
     '''
     query_hourly = base + '''
       // offset 30m: Influx windows are UTC-aligned; IST is UTC+5:30, so without the offset the
@@ -3447,27 +3446,31 @@ def fetch_monthly_wh_data(month_start_utc: str, month_end_utc: str, machines=Non
     # Include each machine's exact first raw reading so cold-start meters (no prior history
     # before day_start) do not lose their first partial hour to 1h fn:last aggregation.
     query_first = base + '''
-      |> first()
+      |> limit(n: 1)
       |> keep(columns: ["_time", "machine", "_value"])
     '''
     try:
         frames = []
         for q in (query_hourly, query_first):
-            res = query_api.query_data_frame(query=q, org=INFLUX_ORG)
-            if isinstance(res, list):
-                valid = [t for t in res if t is not None and not t.empty]
-                res = pd.concat(valid, ignore_index=True) if valid else pd.DataFrame()
-            if not res.empty:
-                frames.append(res)
+            try:
+                res = query_api.query_data_frame(query=q, org=INFLUX_ORG)
+                if isinstance(res, list):
+                    valid = [t for t in res if t is not None and not t.empty]
+                    res = pd.concat(valid, ignore_index=True) if valid else pd.DataFrame()
+                if not res.empty:
+                    frames.append(res)
+            except Exception:
+                pass
         df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
         if not df.empty:
             df.drop(columns=[c for c in ["result", "table"] if c in df.columns], inplace=True, errors="ignore")
             if "machine" in df.columns:
                 df["machine"] = df["machine"].map(_normalize_machine_id)
+                df = df[df["machine"].isin(allowed_machines)]
             df['_time'] = pd.to_datetime(df['_time']).dt.tz_convert(IST)
             df = df.drop_duplicates(subset=["machine", "_time"]).sort_values("_time").reset_index(drop=True)
         return df
-    except Exception as e:
+    except Exception:
         return pd.DataFrame()
 
 
@@ -3985,19 +3988,24 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         ws6.views.sheetView[0].showGridLines = True
     except Exception:
         pass
-    # Pushed bottom charts to row 26 to provide clean spacing and eliminate vertical overlap
-    chart_grid_cells = ["E2", "O2", "E26", "O26"]
-    chart_colors = ["34D399", "60A5FA", "FBBF24", "F472B6", "A78BFA", "38BDF8"]
+    # 2-column grid (E and O, 24 rows apart) for all populated equipment groups
+    chart_colors = ["34D399", "60A5FA", "FBBF24", "F472B6", "A78BFA", "38BDF8", "FB923C", "2DD4BF"]
+    pie_chart_idx = 0
 
     for g_idx, (eq_name, meters_dict) in enumerate(equipment_spec.items()):
         hdr_row = [eq_name, "Meter Label", "Monthly kWh"]
         _write_report_row(ws6, hdr_row, font=REPORT_GROUP_FONT, fill=REPORT_GROUP_FILL, alignments=[REPORT_ALIGN_LEFT, REPORT_ALIGN_LEFT, REPORT_ALIGN_RIGHT])
         start_row = ws6.max_row + 1
+        group_tot = 0.0
         for meter_lbl, m_id in meters_dict.items():
             m_tot = round(sum(data.get(m_id, {}).get(d, {}).get("Day", 0.0) for d in prod_days), 2)
+            group_tot += m_tot
             _write_report_row(ws6, [m_id, meter_lbl, m_tot], font=REPORT_ROW_FONT, fill=REPORT_ROW_FILL, alignments=[REPORT_ALIGN_LEFT, REPORT_ALIGN_LEFT, REPORT_ALIGN_RIGHT], num_formats=[None, None, "#,##0.00"])
         end_row = ws6.max_row
         ws6.append([])
+
+        if group_tot <= 0:
+            continue
 
         pie = PieChart()
         pie.title = f"{eq_name} — Monthly Consumption"
@@ -4005,6 +4013,12 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         data_ref = Reference(ws6, min_col=3, min_row=start_row - 1, max_row=end_row)
         pie.add_data(data_ref, titles_from_data=True)
         pie.set_categories(labels_ref)
+        pie.dataLabels = DataLabelList()
+        pie.dataLabels.showPercent = True
+        pie.dataLabels.showVal = False
+        pie.dataLabels.showCatName = False
+        pie.dataLabels.showSerName = False
+        pie.dataLabels.showLegendKey = False
         pie.width = 16
         pie.height = 10
         if pie.series:
@@ -4012,8 +4026,10 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
                 dp = DataPoint(idx=p_idx)
                 dp.graphicalProperties.solidFill = chart_colors[p_idx % len(chart_colors)]
                 pie.series[0].data_points.append(dp)
-        cell_anchor = chart_grid_cells[g_idx] if g_idx < len(chart_grid_cells) else f"E{2 + g_idx * 24}"
-        ws6.add_chart(pie, cell_anchor)
+        col_anchor = "E" if pie_chart_idx % 2 == 0 else "O"
+        row_anchor = 2 + (pie_chart_idx // 2) * 24
+        ws6.add_chart(pie, f"{col_anchor}{row_anchor}")
+        pie_chart_idx += 1
 
     _auto_fit_report_columns(ws6, max_cols=3)
 
@@ -4134,6 +4150,7 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
     band_fill = PatternFill("solid", fgColor=TC_NAVY)
     center = Alignment(horizontal="center", vertical="center")
     K_FMT = '#,##0.0,"k"'
+    next_trend_row = 1
 
     for g_idx, (eq_name, meters_dict) in enumerate(group_list):
         cb = 1 + g_idx * 4
@@ -4159,6 +4176,8 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         prev_avg = _prev_avg(m_ids)
 
         # ---- _chart_data: row 2 = prev-month bar, rows 3.. = days, last row = MTD bar ----
+        max_group_val = max([v for _, v in active] + [prev_avg or 0.0, mtd_avg or 0.0, tgt_val], default=0.0)
+        val_fmt = K_FMT if max_group_val >= 1000.0 else "#,##0.0"
         ws_cd.cell(row=1, column=cb, value="Category")
         ws_cd.cell(row=1, column=cb + 1, value="Daily consumption (kWh)")
         ws_cd.cell(row=1, column=cb + 2, value=f"Target ({tgt_val:,.0f} kWh/day)")
@@ -4169,12 +4188,12 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         for ri, (cat, line_v, bar_v) in enumerate(rows):
             r = 2 + ri
             ws_cd.cell(row=r, column=cb, value=cat)
-            ws_cd.cell(row=r, column=cb + 1, value=line_v).number_format = K_FMT   # labels -> "21.9k"
+            ws_cd.cell(row=r, column=cb + 1, value=line_v).number_format = val_fmt
             ws_cd.cell(row=r, column=cb + 2, value=tgt_val if tgt_val > 0 else None)
-            ws_cd.cell(row=r, column=cb + 3, value=bar_v).number_format = K_FMT
+            ws_cd.cell(row=r, column=cb + 3, value=bar_v).number_format = val_fmt
 
         # ---- Header band + KPI strip ----
-        r0 = 1 + g_idx * BLOCK_ROWS
+        r0 = next_trend_row
         ws8.merge_cells(start_row=r0, start_column=1, end_row=r0, end_column=N_COLS)
         band = ws8.cell(row=r0, column=1, value=f"  {eq_name}   ·   Daily energy consumption   ·   {month_lbl}")
         band.font = Font(name="Calibri", size=13, bold=True, color="FFFFFF")
@@ -4231,6 +4250,10 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         if notes:
             note = ws8.cell(row=r0 + 3, column=1, value="  " + "   ".join(notes))
             note.font = Font(name="Calibri", size=9, italic=True, color=TC_GREY)
+
+        if not has_data and not prev_avg and tgt_val <= 0:
+            next_trend_row = r0 + 5
+            continue
 
         # ---- Chart: bars (prev month avg, MTD avg) + daily line + target, sharing one axis ----
         cats_ref = Reference(ws_cd, min_col=cb, max_col=cb, min_row=2, max_row=1 + n_cats)
@@ -4327,6 +4350,7 @@ def generate_monthly_excel(selected_month_date: date) -> bytes:
         chart.legend.txPr = _txt(900, "374151")
 
         ws8.add_chart(chart, f"A{r0 + 4}")
+        next_trend_row = r0 + BLOCK_ROWS
 
     output = io.BytesIO()
     wb.save(output)
